@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joseph White, Jr</title>
+<meta name="description" content="I build AI agents with Claude Code and use data to make business decisions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f2f4f3;
+  --panel: #ffffff;
+  --ink: #17222b;
+  --muted: #586672;
+  --line: #d5dcdf;
+  --cobalt: #2f4fe0;
+  --moss: #3d7a5a;
+  --amber: #b9821b;
+  --violet: #7a5af0;
+  --measure: 40rem;
+  --wide: 68rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131b22; --panel: #1b252e; --ink: #e7ecef; --muted: #9aa8b3; --line: #2c3a45;
+    --cobalt: #7d93ff; --moss: #6fbf93; --amber: #e0b04f; --violet: #a993ff;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131b22; --panel: #1b252e; --ink: #e7ecef; --muted: #9aa8b3; --line: #2c3a45;
+  --cobalt: #7d93ff; --moss: #6fbf93; --amber: #e0b04f; --violet: #a993ff;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.6 "Public Sans", system-ui, sans-serif;
+}
+a { color: var(--cobalt); text-underline-offset: 0.18em; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.1; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { margin: 0 0 1em; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1rem; }
+.prose { max-width: var(--measure); }
+.muted { color: var(--muted); }
+
+/* Nav */
+nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding: 1.25rem 0; font-size: 0.95rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--ink); }
+
+/* Hero */
+.hero { padding: 3.5rem 0 4rem; display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: center; }
+.hero .photo { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 14px; background: var(--line); }
+@media (max-width: 860px) {
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero .photo { width: 7.5rem; border-radius: 50%; aspect-ratio: 1; object-position: 50% 20%; order: -1; }
+}
+.hero h1 { font-size: clamp(3rem, 10vw, 6.5rem); font-weight: 800; letter-spacing: -0.04em; }
+.hero .lede { font-size: clamp(1.15rem, 2.2vw, 1.4rem); max-width: 34rem; margin: 1.25rem 0 2rem; }
+.log { border-left: 3px solid var(--moss); padding: 0.25rem 0 0.25rem 1rem; max-width: 36rem; }
+.log p { margin: 0.35rem 0; }
+.log time { font-family: "Bricolage Grotesque", sans-serif; font-weight: 600; color: var(--moss); margin-right: 0.5rem; }
+.links { display: flex; gap: 1.25rem; margin-top: 2rem; flex-wrap: wrap; }
+
+/* Sections */
+section.project { padding: 4.5rem 0; border-top: 1px solid var(--line); }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
+.tags { color: var(--muted); font-size: 0.9rem; }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; gap: 2rem; } }
+.stats { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0; }
+.stat b { display: block; font: 800 2rem/1 "Bricolage Grotesque", sans-serif; }
+.stat span { color: var(--muted); font-size: 0.9rem; }
+
+/* Pathy brief */
+.brief { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1.5rem; font-size: 0.95rem; }
+.brief header { display: flex; justify-content: space-between; color: var(--muted); font-size: 0.85rem; margin-bottom: 0.75rem; }
+.brief h4 { font: 600 1rem "Bricolage Grotesque", sans-serif; margin: 1.1rem 0 0.4rem; }
+.brief ul { margin: 0; padding-left: 1.1rem; }
+.brief li { margin: 0.2rem 0; }
+.brief .sched { list-style: none; padding: 0; }
+.brief .sched li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.5rem; }
+.brief .sched span { color: var(--muted); }
+.phases { list-style: none; padding: 0; margin: 1.5rem 0 0; counter-reset: ph; }
+.phases li { counter-increment: ph; display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.75rem; padding: 0.9rem 0; border-top: 1px solid var(--line); }
+.phases li::before { content: counter(ph); font: 800 1.5rem/1 "Bricolage Grotesque", sans-serif; color: var(--cobalt); }
+.phases li.now::before { color: var(--moss); }
+.phases b { display: block; }
+
+/* Pipeline diagram */
+.pipe svg { width: 100%; height: auto; display: block; }
+.pipe text { font-family: "Public Sans", sans-serif; fill: var(--ink); }
+.pipe .box { fill: var(--panel); stroke: var(--line); }
+.pipe .ai { stroke: var(--violet); stroke-width: 2; }
+.pipe .arrow { stroke: var(--muted); stroke-width: 1.5; fill: none; marker-end: url(#ah); }
+.pipe .sub { fill: var(--muted); font-size: 12px; }
+
+/* Tiers */
+.tiers { list-style: none; padding: 0; margin: 1rem 0 0; }
+.tiers li { display: grid; grid-template-columns: 4.5rem 1fr; gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.tiers li b { font-family: "Bricolage Grotesque", sans-serif; color: var(--cobalt); }
+
+/* Email shot */
+.shot { max-height: 34rem; overflow: auto; border: 1px solid var(--line); border-radius: 10px; background: #f4f4f4; }
+.shot img { width: 100%; display: block; }
+
+/* Graph */
+.graph-wrap { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-top: 2rem; }
+.graph-wrap iframe { width: 100%; height: min(72vh, 680px); border: 0; display: block; background: #030102; }
+
+/* Build list */
+.build { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 2.5rem; margin-top: 2rem; }
+.build h3 { margin-bottom: 0.4rem; }
+.build p { color: var(--muted); font-size: 0.97rem; }
+
+/* Also built */
+.rows { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+.rows li { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: 1rem; padding: 0.85rem 0; border-top: 1px solid var(--line); }
+@media (max-width: 640px) { .rows li { grid-template-columns: 1fr; gap: 0.15rem; } }
+
+/* Who */
+.who { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 2.5rem; margin-top: 1.5rem; }
+.who h3 { margin-bottom: 0.4rem; color: var(--cobalt); }
+.who p { margin: 0; }
+
+/* Gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+@media (max-width: 860px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; display: block; background: var(--line); }
+.gallery figcaption { font-size: 0.92rem; color: var(--muted); margin-top: 0.6rem; }
+.gallery figcaption b { display: block; color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; font-size: 1.05rem; }
+
+footer { border-top: 1px solid var(--line); padding: 3rem 0 4rem; }
+footer h2 { margin-bottom: 1rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Sections">
+    <a href="#who">About me</a><a href="#pathy">Pathy</a><a href="#us-synthetic">US Synthetic</a><a href="#wasden">Wasden Watch</a>
+    <a href="#market-mover">Market Mover</a><a href="#brain">Second brain</a><a href="#how">How I build</a>
+    <a href="#about">Off the clock</a><a href="#contact">Contact</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+    <h1>Joseph White, Jr</h1>
+    <p class="lede">I build AI agents with Claude Code and use data to make business decisions. Business Analysis senior at Utah Valley University, graduating spring 2027.</p>
+    <div class="log" aria-label="What my agents did this morning">
+      <p class="muted">This morning, before I was up:</p>
+      <p><time>6:01</time>Market Mover sent the day's top 3 market stories to five readers.</p>
+      <p><time>6:30</time>Pathy planned my day around a 121-point deadline and a four-hour dance rehearsal.</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/JoeWhiteJr">GitHub</a>
+      <a href="https://www.linkedin.com/in/joseph-whitejr">LinkedIn</a>
+      <a href="mailto:josephmichaelwhite.jr@gmail.com">Email</a>
+    </div>
+    </div>
+    <img class="photo" src="assets/headshot.jpg" alt="Joseph White, Jr in a dark blazer and white shirt, smiling" width="800" height="1000">
+  </header>
+</div>
+
+<main>
+<section class="project" id="who">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="who">
+      <div><h3>Who I am</h3><p>A teachable data analyst, fluent in two languages. I engage people from many different backgrounds and cultures in working toward a common objective.</p></div>
+      <div><h3>What drives me</h3><p>I love to recognize, cultivate and nurture the potential in others. I work hard to grow and to help the people around me grow and reach their full potential.</p></div>
+      <div><h3>Where I'm headed</h3><p>I started with R and Excel. Now I build AI tools that make teams faster and analysis that helps them decide. Someday I would love to open language immersion programs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="pathy">
+  <div class="wrap">
+    <div class="head"><h2>Pathy</h2><span class="tags">Python, Claude API, Linux server, Signal</span></div>
+    <div class="split">
+      <div class="prose">
+        <p>Pathy (short for Pathfinder) is my personal agent. Every morning at 6:30 it reads my calendar, class deadlines, notes, market data and budget. Then it writes my plan for the day and emails it to me.</p>
+        <p>It does not just list tasks. It picks the three that matter, blocks out time around class and rehearsal, and tells me what it assumed and what it is unsure about. When it guesses wrong I can see why.</p>
+        <p>It runs on a Linux server I manage. After two silent outages from an API spend cap, I added an alert email so a failed morning never goes unnoticed.</p>
+        <h3 style="margin-top:2rem">Where Pathy is going</h3>
+        <ol class="phases">
+          <li class="now"><div><b>Morning session</b>The written brief becomes a five-minute voice conversation.</div></li>
+          <li><div><b>Project worker</b>I hand Pathy a project. It works it, makes the calls I would make, and pings me on Signal for a yes or no.</div></li>
+          <li><div><b>Product manager</b>Pathy runs small products with a budget and a team of sub-agents.</div></li>
+          <li><div><b>Home</b>Speakers, mics and a wall display so Pathy is part of the apartment.</div></li>
+        </ol>
+        <p class="muted" style="margin-top:1rem">Rules from day one: every dollar goes through me, trading stays report-only, and every approval is logged.</p>
+      </div>
+      <article class="brief" aria-label="Sample morning brief">
+        <header><span>Pathy, your plan for Monday, Nov 30</span><span>6:30 AM</span></header>
+        <p>Morning, Joe. This is the cliff. The whole MGMT 3300G bundle (121 points) is due today, and tap's final run-through takes 5:00 to 9:00 pm. Everything for school has to land before 5.</p>
+        <h4>Top 3</h4>
+        <ul>
+          <li>Submit 3300G quizzes, presentation and team grading</li>
+          <li>Answer the four Compass questions due tomorrow</li>
+          <li>Map the Nov 30 to Dec 10 finals gauntlet</li>
+        </ul>
+        <h4>Schedule</h4>
+        <ul class="sched">
+          <li><span>6:30 to 8:30</span>Finalize slides, skim the Exam 1 guide</li>
+          <li><span>10:00 to 11:00</span>Submit Quiz 14A and 14B</li>
+          <li><span>11:00 to 12:15</span>Team grading and surveys</li>
+          <li><span>1:00 to 2:45</span>Compass Q1 to Q4</li>
+          <li><span>3:00 to 5:00</span>Start the MGMT 4260 draft</li>
+          <li><span>5:00 to 9:00</span>Tap final run-through</li>
+        </ul>
+        <h4>What I'm unsure about</h4>
+        <ul>
+          <li>Whether Monday TA hours still happen during finals week. If so, trim the 4260 block.</li>
+          <li>Whether the presentation is live in class or a submission.</li>
+        </ul>
+        <p class="muted" style="margin:1rem 0 0;font-size:0.8rem">Real brief from Nov 30, 2026. Personal and money sections removed.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="us-synthetic">
+  <div class="wrap">
+    <div class="head"><h2>US Synthetic: CNC tool life</h2><span class="tags">UVU Statistics Lab, Feb to Apr 2026</span></div>
+    <div class="split">
+      <div class="prose">
+        <p>US Synthetic makes synthetic diamond parts. Their Special Orders section believed cutting-tool failures were causing most of its downtime. Our lab was asked to test that from the data.</p>
+        <p>We toured the floor twice, mapped the tool-change process, and tagged 380 used tools by hand. Then we ran the statistics and presented the findings and a roadmap to company leadership.</p>
+        <p><b>The finding:</b> the data could not confirm tool failure as the main problem. The bigger issue was that nobody was recording why tools got changed. So the first fix is a measurement fix.</p>
+        <div class="stats">
+          <div class="stat"><b>380</b><span>tools tagged and logged</span></div>
+          <div class="stat"><b>78%</b><span>had too little data to analyze</span></div>
+          <div class="stat"><b>4</b><span>tier roadmap delivered</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>The roadmap we handed over</h3>
+        <ol class="tiers">
+          <li><b>Now</b><span>Close the documentation gap. We designed a bubble-sheet form operators fill out at every tool change.</span></li>
+          <li><b>Good</b><span>Set alarm thresholds from that data instead of from experience.</span></li>
+          <li><b>Better</b><span>Track material removed and cycle counts for tools where time alone predicts poorly.</span></li>
+          <li><b>Best</b><span>Use the machines' built-in spindle load sensing to watch tool wear live.</span></li>
+        </ol>
+        <p class="muted" style="margin-top:1rem">Each tier pays off on its own and sets up the next one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="wasden">
+  <div class="wrap">
+    <div class="head"><h2>Wasden Watch</h2><span class="tags">Python, FastAPI, Next.js, LangGraph, Supabase. Built with Jared Williams</span></div>
+    <div class="prose">
+      <p>A trading system that screens the whole S&amp;P 500 every day and narrows it to a few picks. It is modeled on the investing framework of Peter Wasden, and it trades paper money only.</p>
+      <p>The part I like most: before any pick goes through, Claude and Gemini argue the bull and bear case, and a jury of ten agents votes. Then a risk engine gets the final say.</p>
+    </div>
+    <figure class="pipe" style="margin:2rem 0 0">
+      <svg viewBox="0 0 1000 250" role="img" aria-labelledby="pipe-title">
+        <title id="pipe-title">Wasden Watch pipeline: 500 stocks pass through screening, models, a Claude versus Gemini debate, a jury and a risk engine before a paper trade.</title>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor" style="color:var(--muted)"/></marker></defs>
+        <g>
+          <rect class="box" x="0" y="20" width="150" height="90" rx="8"/><text x="75" y="58" text-anchor="middle" font-weight="600">S&amp;P 500</text><text class="sub" x="75" y="80" text-anchor="middle">~500 stocks</text>
+          <path class="arrow" d="M152,65 L198,65"/>
+          <rect class="box" x="200" y="20" width="180" height="90" rx="8"/><text x="290" y="52" text-anchor="middle" font-weight="600">5-tier screen</text><text class="sub" x="290" y="74" text-anchor="middle">liquidity, fundamentals,</text><text class="sub" x="290" y="92" text-anchor="middle">Piotroski F-Score</text>
+          <path class="arrow" d="M382,65 L428,65"/>
+          <rect class="box" x="430" y="20" width="180" height="90" rx="8"/><text x="520" y="52" text-anchor="middle" font-weight="600">4-model ensemble</text><text class="sub" x="520" y="74" text-anchor="middle">XGBoost, ElasticNet,</text><text class="sub" x="520" y="92" text-anchor="middle">ARIMA, sentiment</text>
+          <path class="arrow" d="M612,65 L658,65"/>
+          <rect class="box ai" x="660" y="20" width="160" height="90" rx="8"/><text x="740" y="52" text-anchor="middle" font-weight="600">Wasden verdict</text><text class="sub" x="740" y="74" text-anchor="middle">RAG over his</text><text class="sub" x="740" y="92" text-anchor="middle">writings</text>
+          <path class="arrow" d="M740,112 L740,138"/>
+          <rect class="box ai" x="640" y="140" width="200" height="90" rx="8"/><text x="740" y="172" text-anchor="middle" font-weight="600">Bull vs bear debate</text><text class="sub" x="740" y="194" text-anchor="middle">Claude vs Gemini, then</text><text class="sub" x="740" y="212" text-anchor="middle">a 10-agent jury votes</text>
+          <path class="arrow" d="M638,185 L582,185"/>
+          <rect class="box" x="400" y="140" width="180" height="90" rx="8"/><text x="490" y="172" text-anchor="middle" font-weight="600">Risk engine</text><text class="sub" x="490" y="194" text-anchor="middle">7 checks, circuit breaker,</text><text class="sub" x="490" y="212" text-anchor="middle">crash stress tests</text>
+          <path class="arrow" d="M398,185 L342,185"/>
+          <rect class="box" x="190" y="140" width="150" height="90" rx="8"/><text x="265" y="180" text-anchor="middle" font-weight="600">Paper trade</text><text class="sub" x="265" y="202" text-anchor="middle">via Alpaca</text>
+        </g>
+      </svg>
+      <figcaption class="muted" style="font-size:0.9rem;margin-top:0.5rem">Purple boxes are where language models make the call.</figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>10</b><span>node LangGraph pipeline</span></div>
+      <div class="stat"><b>184</b><span>automated tests</span></div>
+      <div class="stat"><b>22</b><span>API endpoints</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="market-mover">
+  <div class="wrap">
+    <div class="head"><h2>Market Mover</h2><span class="tags">Python, MCP server, Claude API, GitHub Actions</span></div>
+    <div class="split">
+      <div class="prose">
+        <p>Every weekday at 6:01 AM, Market Mover reads the financial news, scores each story for market impact, and emails the top three to five readers. It flags hype language, writes the bear case against its own top story, and makes one call on a stock.</p>
+        <p>Then it grades itself. Every pick is checked against the next day's prices, and the hit rate is printed in the email by category. Readers can reply UP or DOWN to play against the bot.</p>
+        <p>Its picks also trade automatically in a paper-money portfolio, so every call has a real score behind it.</p>
+        <div class="stats">
+          <div class="stat"><b>+$9,558</b><span>paper P&amp;L on $100k</span></div>
+          <div class="stat"><b>54%</b><span>win rate over 212 trades</span></div>
+          <div class="stat"><b>62-26</b><span>bot record vs readers</span></div>
+        </div>
+        <p class="muted" style="font-size:0.9rem">Numbers as of Nov 30, 2026.</p>
+      </div>
+      <div class="shot" tabindex="0" aria-label="Screenshot of the Nov 30 Market Mover email, scrollable">
+        <img src="assets/market-mover-email.png" alt="Market Mover email for Nov 30, 2026: index strip, top two stories with impact scores, the daily stock call, and the paper portfolio line." loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="brain">
+  <div class="wrap">
+    <div class="head"><h2>Second brain</h2><span class="tags">Obsidian, embeddings, RAG, MCP, Signal bot</span></div>
+    <div class="prose">
+      <p>All my notes, meetings, papers and project docs live in one Obsidian vault. A nightly job on my server embeds it into a search index. Claude reads from it through an MCP tool, so every session starts with my real context instead of a blank page. I can drop new notes in from my phone through a Signal bot.</p>
+      <p>Below is the actual link graph of the vault, about 900 notes. The labeled dots are projects on this page. Everything else stays unlabeled on purpose.</p>
+    </div>
+    <div class="graph-wrap">
+      <iframe src="brain.html" title="Interactive 3D graph of about 900 linked notes from my vault. Labeled dots are the projects on this page." loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="how">
+  <div class="wrap">
+    <div class="head"><h2>How I build with Claude Code</h2><a href="https://github.com/JoeWhiteJr/plugin_MarketPlace_Joe">My plugins on GitHub</a></div>
+    <p class="prose">I am not a CS major. I learned to ship by treating Claude Code like a team I manage, and then building the tools that team needs.</p>
+    <div class="build">
+      <div><h3>Ticketing plugin</h3><p>Every real piece of work gets a ticket file that moves from open to in progress to done. Decisions get an ADR. Mistakes get a post-mortem so they do not repeat.</p></div>
+      <div><h3>Dev-cycle plugin</h3><p>Four agent teams (auditor, scout, developer, QA) run improvement loops on a repo and hand off through a shared task board.</p></div>
+      <div><h3>Voice fingerprint</h3><p>I measured 58,000 words of my own writing against AI text. A skill now checks drafts against my wordprint, at 88% held-out accuracy.</p></div>
+      <div><h3>Memory and hooks</h3><p>Claude keeps a memory file per project and person. A hook makes it state its assumptions and ask questions before big work.</p></div>
+      <div><h3>My own server</h3><p>Pathy, Market Mover and the vault index all run on timers on one Linux box, with failure alerts by email.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="project" id="also">
+  <div class="wrap">
+    <h2>Also built</h2>
+    <ul class="rows">
+      <li><b><a href="https://2026summit.data-landing.com/">Growth Summit reports</a></b><span>Three years of Utah Valley Chamber of Commerce survey analysis, published as a report site.</span></li>
+      <li><b>Wasatch Cup, 2nd place</b><span>BYU healthcare case competition. I owned the forecasting and financial model, built from CMS cost reports for 13 Utah hospitals.</span></li>
+      <li><b><a href="https://github.com/JoeWhiteJr/mblex-coach">MBLEx Coach</a></b><span>An audio-first study app I built to help a friend pass the massage licensing exam.</span></li>
+      <li><b><a href="https://github.com/JoeWhiteJr/ooa-hypothesis">Out-of-Africa replication</a></b><span>A methods replication across 16 genetic datasets.</span></li>
+      <li><b><a href="https://github.com/JoeWhiteJr/Utah-Valley-Research-Lab">UVU research lab site</a></b><span>The public site for our statistics lab and its studies.</span></li>
+      <li><b><a href="https://joewhitejr.github.io/ward-qa">Ward Question Box</a></b><span>Anonymous Q&amp;A for my church congregation, reused for a live event.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="project" id="about">
+  <div class="wrap">
+    <h2>Off the clock</h2>
+    <p class="prose muted">Dance, video games, calisthenics and Brazilian food.</p>
+    <div class="gallery">
+      <figure class="tall"><img src="assets/tap-stairs.jpg" alt="Joe mid-jump on an outdoor staircase in tap shoes" loading="lazy" width="481" height="640"><figcaption><b>Tap</b> I dance with the Rhythmic Tap Company at UVU. We work really hard to bring tap shows that are enjoyable and artistic.</figcaption></figure>
+      <figure class="tall"><img src="assets/gym.jpg" alt="Gym mirror selfie in a tank top" loading="lazy" width="507" height="900"><figcaption><b>Calisthenics</b> Working toward a one-arm handstand push-up.</figcaption></figure>
+      <figure><img src="assets/gaming.jpg" alt="Friends playing video games together in a living room" loading="lazy" width="900" height="675"><figcaption><b>Video games</b> I even ran a factorial experiment on my own Apex Legends gameplay.</figcaption></figure>
+      <figure><img src="assets/brazilian-food.jpg" alt="A plate of rice, beans, farofa, sausage and tomato salad" loading="lazy" width="675" height="900"><figcaption><b>Brazilian food</b> And Portuguese. I taught it to groups of 8 to 16 at the Missionary Training Center.</figcaption></figure>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="prose">I am looking for roles in applied AI, data analysis and business strategy starting spring 2027. Open to relocating.</p>
+    <div class="links">
+      <a href="mailto:josephmichaelwhite.jr@gmail.com">josephmichaelwhite.jr@gmail.com</a>
+      <a href="https://www.linkedin.com/in/joseph-whitejr">LinkedIn</a>
+      <a href="https://github.com/JoeWhiteJr">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
